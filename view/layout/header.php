@@ -17,7 +17,7 @@ $actif = fn($rubrique) => in_array($page, $rubriques[$rubrique], true) ? ' aria-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="public/asset/css/style.css?v=6">
+<link rel="stylesheet" href="public/asset/css/style.css?v=8">
 </head>
 <body>
 <header class="topbar">
