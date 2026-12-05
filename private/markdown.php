@@ -15,6 +15,10 @@ function md_inline(string $t): string
     $t = preg_replace('/\*\*(.+?)\*\*/s', '<strong>$1</strong>', $t);
     $t = preg_replace('/(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])/s', '<em>$1</em>', $t);
     $t = preg_replace('/~~(.+?)~~/s', '<del>$1</del>', $t);
+    // Complément booléen (ā, b̄…) : la barre combinante est mal placée dans la police du site,
+    // on la remplace par un vrai surlignement CSS.
+    $t = str_replace('ā', 'a' . "\u{0304}", $t);
+    $t = preg_replace('/([\p{L}\p{N}])[\x{0304}\x{0305}]/u', '<span class="barre">$1</span>', $t);
     $t = preg_replace_callback('/\[([^\]]+)\]\(([^)\s]+)\)/', function ($m) {
         $url = html_entity_decode($m[2], ENT_QUOTES);
         if (!preg_match('#^(https?://|/|[a-z0-9_\-]+\.php|\#)#i', $url)) {
